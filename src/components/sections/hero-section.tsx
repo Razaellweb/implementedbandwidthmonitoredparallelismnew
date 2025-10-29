@@ -75,7 +75,7 @@ const slidesData: Slide[] = [
     title: "Pricing",
   },
   {
-    image: "data:image/svg+xml;utf8,\
+    image: `data:image/svg+xml;utf8,\
 <svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'>\
   <rect width='100%' height='100%' fill='%23ffffff'/>\
   <g transform='translate(120,90)'>\
@@ -89,7 +89,7 @@ const slidesData: Slide[] = [
       <text x='80' y='270'>const allowed = await client.entitlements.check("gpt-4o-mini")</text>\
     </g>\
   </g>\
-</svg>",
+</svg>`,
     alt: "Developer SDK code sample",
     title: "Developer SDKs",
   },

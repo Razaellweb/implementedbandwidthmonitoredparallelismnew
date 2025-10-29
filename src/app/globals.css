@@ -5,6 +5,62 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
+  /* Light theme = default values. Dark theme will be applied via the .dark class on <html> */
+  --color-background: #ffffff; /* light background */
+  --color-foreground: #0B1220; /* dark text */
+
+  --color-card: #ffffff;
+  --color-card-foreground: #0B1220;
+
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0B1220;
+
+  --color-primary: #0B1220;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #F8FAFC;
+  --color-secondary-foreground: #0B1220;
+
+  --color-muted: #F1F5F9;
+  --color-muted-foreground: #6B7280;
+
+  --color-accent: #F8FAFC;
+  --color-accent-foreground: #0B1220;
+
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #fafafa;
+
+  --color-border: #E6E6E6;
+  --color-input: #ffffff;
+  --color-ring: #0B1220;
+
+  --color-chart-1: #4F46E5; /* indigo */
+  --color-chart-2: #06B6D4; /* cyan */
+  --color-chart-3: #22C55E; /* green */
+  --color-chart-4: #F59E0B; /* amber */
+  --color-chart-5: #EF4444; /* red */
+
+  --color-sand-100: #ffffff; /* unify bg for light */
+  --color-sand-700: #4B5563;
+  --color-mint: #F8FAFC; /* subtle light gradient */
+
+  --font-inter: "Inter", sans-serif;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+}
+
+/* Dark theme variables — applied when .dark is present on the root (html) element */
+.dark {
   --color-background: #0C0C0C; /* darker dev-tool vibe */
   --color-foreground: #ffffff;
 
@@ -42,20 +98,6 @@
   --color-sand-100: #0C0C0C; /* unify bg */
   --color-sand-700: #9CA3AF;
   --color-mint: #0B1220; /* subtle dark gradient */
-
-  --font-inter: "Inter", sans-serif;
-
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
-
-  @keyframes accordion-down {
-    from { height: 0; }
-    to { height: var(--radix-accordion-content-height); }
-  }
-  @keyframes accordion-up {
-    from { height: var(--radix-accordion-content-height); }
-    to { height: 0; }
-  }
 }
 
 @layer base {

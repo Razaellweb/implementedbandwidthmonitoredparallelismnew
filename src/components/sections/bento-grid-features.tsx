@@ -4,8 +4,7 @@ const features = [
   {
     title: "Meter anything",
     description: "Tokens, requests, seats, storage — idempotent and reliable.",
-    image:
-      "data:image/svg+xml;utf8,\
+    image: `data:image/svg+xml;utf8,\
 <svg xmlns='http://www.w3.org/2000/svg' width='1200' height='600'>\
   <rect width='100%' height='100%' fill='%23fff'/>\
   <g transform='translate(40,40)'>\
@@ -15,14 +14,13 @@ const features = [
       <text x='40' y='100' font-size='14'>{"metric":"tokens","value":214,"idempotencyKey":"evt_123"}</text>\
     </g>\
   </g>\
-</svg>",
+</svg>`,
     className: "md:col-span-2 lg:col-span-2",
   },
   {
     title: "Dynamic pricing",
     description: "Tiered rates, discounts, and proration at scale.",
-    image:
-      "data:image/svg+xml;utf8,\
+    image: `data:image/svg+xml;utf8,\
 <svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'>\
   <rect width='100%' height='100%' fill='%23fff'/>\
   <g transform='translate(40,40)'>\
@@ -34,14 +32,13 @@ const features = [
       <text x='40' y='160' font-size='14'>10M+: custom</text>\
     </g>\
   </g>\
-</svg>",
+</svg>`,
     className: "",
   },
   {
     title: "Entitlements",
     description: "Cache-backed checks under 50ms to gate features.",
-    image:
-      "data:image/svg+xml;utf8,\
+    image: `data:image/svg+xml;utf8,\
 <svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'>\
   <rect width='100%' height='100%' fill='%23fff'/>\
   <g transform='translate(40,40)'>\
@@ -51,14 +48,13 @@ const features = [
       <text x='40' y='100' font-size='14'>{"feature":"gpt-4o-mini","allowed":true}</text>\
     </g>\
   </g>\
-</svg>",
+</svg>`,
     className: "",
   },
   {
     title: "Stripe billing",
     description: "Invoices, webhooks, retries, and failed payment handling.",
-    image:
-      "data:image/svg+xml;utf8,\
+    image: `data:image/svg+xml;utf8,\
 <svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'>\
   <rect width='100%' height='100%' fill='%23fff'/>\
   <g transform='translate(40,40)'>\
@@ -69,14 +65,13 @@ const features = [
       <text x='40' y='130' font-size='14'>VAT/GST basics</text>\
     </g>\
   </g>\
-</svg>",
+</svg>`,
     className: "",
   },
   {
     title: "SDKs",
     description: "Node.js and Python clients to integrate in minutes.",
-    image:
-      "data:image/svg+xml;utf8,\
+    image: `data:image/svg+xml;utf8,\
 <svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'>\
   <rect width='100%' height='100%' fill='%23fff'/>\
   <g transform='translate(40,40)'>\
@@ -87,7 +82,7 @@ const features = [
       <text x='40' y='160'>import metrixx from "metrixx"</text>\
     </g>\
   </g>\
-</svg>",
+</svg>`,
     className: "",
   },
 ];

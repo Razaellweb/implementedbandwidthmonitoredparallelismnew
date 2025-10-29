@@ -45,6 +45,18 @@ const HeaderNavigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileProductMenuOpen, setIsMobileProductMenuOpen] =
     useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    try {
+      const stored = localStorage.getItem("theme");
+      if (stored === "light" || stored === "dark") return stored;
+    } catch (e) {
+      // ignore (ssr safe guard)
+    }
+    if (typeof window !== "undefined" && window.matchMedia) {
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    return "light";
+  });
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -61,18 +73,35 @@ const HeaderNavigation = () => {
     };
   }, [isMobileMenuOpen]);
 
+  // apply theme class to root html element and persist preference
+  React.useEffect(() => {
+    try {
+      const root = document.documentElement;
+      if (theme === "dark") {
+        root.classList.add("dark");
+      } else {
+        root.classList.remove("dark");
+      }
+      localStorage.setItem("theme", theme);
+    } catch (e) {
+      // ignore
+    }
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
+
   return (
     <header className="relative z-50 bg-sand-100">
       <div className="container max-w-[1280px]">
         <div className="flex items-center justify-between py-3">
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-3">
             <Image
-              src="https://api.iconify.design/solar:chart-2-bold-duotone.svg?color=%23000"
+              src="https://api.iconify.design/solar:chart-2-bold-duotone.svg?color=%23ffffff"
               alt="metrixx logo"
               width={28}
               height={28}
             />
-            <span className="sr-only">metrixx</span>
+            <span className="text-lg font-semibold leading-none text-primary">Metrixx</span>
           </Link>
           
           <nav className="hidden lg:flex flex-1 justify-center">
@@ -122,9 +151,27 @@ const HeaderNavigation = () => {
               <Link href="/login">Login</Link>
             </Button>
             <div>
-              <Button variant="outline" size="icon" className="shadow-xs size-9 rounded-sm">
-                <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+              <Button
+                variant="outline"
+                size="icon"
+                className="shadow-xs size-9 rounded-sm relative"
+                onClick={toggleTheme}
+                aria-pressed={theme === "dark"}
+                title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+                type="button"
+              >
+                <Sun
+                  className={cn(
+                    "h-4 w-4 transition-all",
+                    theme === "light" ? "rotate-0 scale-100" : "-rotate-90 scale-0"
+                  )}
+                />
+                <Moon
+                  className={cn(
+                    "absolute h-4 w-4 transition-all",
+                    theme === "dark" ? "rotate-0 scale-100" : "rotate-90 scale-0"
+                  )}
+                />
                 <span className="sr-only">Toggle theme</span>
               </Button>
             </div>

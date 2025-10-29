@@ -20,7 +20,7 @@ export default function Home() {
       <HeaderNavigation />
       <main>
         <HeroSection />
-        <LogoMarquee />
+        {/* <LogoMarquee /> */}
         <StatsCardsFeature />
         <BentoGridFeatures />
         <TimelineFeature />
